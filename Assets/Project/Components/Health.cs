@@ -1,0 +1,32 @@
+
+
+using System;
+using UnityEngine;
+
+public class Health : MonoBehaviour, IDamageable
+{
+  public int CurrentHealth { get; private set; }
+  public event Action<int> OnHealthChanged;
+  public event Action OnDead;
+  private bool IsDead;
+
+  public void Init(int startHealth)
+  {
+    CurrentHealth = startHealth;
+    OnHealthChanged?.Invoke(CurrentHealth);
+  }
+
+  public virtual void TakeDamage(int damage)
+  {
+    if (damage <= 0 || IsDead) return;
+    CurrentHealth -= damage;
+    OnHealthChanged?.Invoke(CurrentHealth);
+    if (CurrentHealth <= 0)
+    {
+      IsDead = true;
+      OnDead?.Invoke();
+      return;
+    }
+
+  }
+}
