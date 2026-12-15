@@ -18,7 +18,7 @@ public class EnemyAttack : Attack
   void OnDisable()
   {
     if (enemyAnimations == null) return;
-    enemyAnimations.OnFinishAttackAnimation -= projectileCollider.DeactivateCollider;
+    enemyAnimations.OnFinishAttackAnimation -= FinishAttackAction;
     enemyAnimations.OnHitWindowOpened -= projectileCollider.ActivateCollider;
     enemyAnimations.OnHitWindowClosed -= projectileCollider.DeactivateCollider;
   }

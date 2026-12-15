@@ -22,7 +22,7 @@ public class Projectile : MonoBehaviour
     }
 
 
-    Vector3 offset = targetTr.position - transform.position;
+
 
     transform.position = Vector3.MoveTowards(transform.position, targetTr.position, speed * Time.deltaTime);
 

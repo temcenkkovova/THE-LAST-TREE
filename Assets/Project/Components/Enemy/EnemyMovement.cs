@@ -34,9 +34,9 @@ public class EnemyMovement : MonoBehaviour
     Vector3 target = enemyTarget.GetTarget().transform.position;
 
 
-    Vector2 delta = target - transform.position;
+    Vector3 delta = target - transform.position;
     delta.y = 0f;
-    if (delta.sqrMagnitude <= Radius)
+    if (delta.sqrMagnitude <= Radius * Radius)
     {
       IsInAttackRadius = true;
       isMoving = false;
@@ -50,9 +50,12 @@ public class EnemyMovement : MonoBehaviour
       return;
     }
 
-    transform.position += dir * MoveSpeed * Time.deltaTime;
-    transform.rotation = Quaternion.LookRotation(dir);
+    transform.position = Vector3.MoveTowards(transform.position, target, MoveSpeed * Time.deltaTime);
     IsInAttackRadius = false;
+    transform.rotation = Quaternion.LookRotation(delta);
     isMoving = true;
+
+
+
   }
 }
