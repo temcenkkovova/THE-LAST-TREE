@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyEntity : MonoBehaviour
@@ -14,6 +15,8 @@ public class EnemyEntity : MonoBehaviour
   private EnemyHealth enemyHealth;
   private EnemyMovement enemyMovement;
   private EnemyAttack enemyAttack;
+
+  public static List<EnemyEntity> enemies;
 
   public ProjectileCollider projectileCollider;
   void Awake()
@@ -37,6 +40,16 @@ public class EnemyEntity : MonoBehaviour
     {
       enemyAttack.Init(defaultAttackSpeed, defaultAttackDamage, defaultAttackRadius);
     }
+  }
+
+  void OnDisable()
+  {
+    enemies.Remove(this);
+  }
+
+  void OnEnable()
+  {
+    enemies.Add(this);
   }
 
 }

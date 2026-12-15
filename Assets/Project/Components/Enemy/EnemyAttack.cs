@@ -30,7 +30,10 @@ public class EnemyAttack : Attack
     enemyAnimations.OnHitWindowOpened += projectileCollider.ActivateCollider;
     enemyAnimations.OnFinishAttackAnimation += FinishAttackAction;
   }
-
+  public override void Init(float speed, int damage, float radius)
+  {
+    base.Init(speed, damage, radius);
+  }
   protected override void FinishAttackAction()
   {
     base.FinishAttackAction();
@@ -44,15 +47,26 @@ public class EnemyAttack : Attack
 
     if (enemyMovement.IsInAttackRadius && !IsAttacking)
     {
-      ExecuteAttack();
+      TryAttack();
     }
 
   }
-  protected override void ExecuteAttack()
+
+
+  private void TryAttack()
   {
-
-
-    base.ExecuteAttack();
-
+    if (attackTimer > 0)
+    {
+      Debug.Log("Cooldown attack");
+      return;
+    }
+    if (IsAttacking)
+    {
+      Debug.Log("Wait before attacking");
+      return;
+    }
+    ExecuteAttack();
   }
+
+
 }

@@ -1022,8 +1022,31 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5408183160400649573, guid: 6b8b825e1afd8414eaa3660e39505305, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4223141613244727390}
   m_SourcePrefab: {fileID: 100100000, guid: 6b8b825e1afd8414eaa3660e39505305, type: 3}
+--- !u!1 &4223141613244727389 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5408183160400649573, guid: 6b8b825e1afd8414eaa3660e39505305, type: 3}
+  m_PrefabInstance: {fileID: 4223141613244727388}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4223141613244727390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4223141613244727389}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a17a4c55c81e9fc42810c5c5d006d580, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerAttack
+  attackTimer: 0
+  IsAttacking: 0
+  projectileCollider: {fileID: 0}
 --- !u!1001 &7482651189837084820
 PrefabInstance:
   m_ObjectHideFlags: 0

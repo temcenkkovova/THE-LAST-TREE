@@ -4,7 +4,7 @@ using UnityEngine;
 public abstract class Attack : MonoBehaviour
 {
   private float attackSpeed;
-  private float attackDamage;
+  private int attackDamage;
   private float attackRadius;
   public float attackTimer;
 
@@ -22,7 +22,7 @@ public abstract class Attack : MonoBehaviour
 
 
   }
-  public void Init(float speed, float damage, float radius)
+  public virtual void Init(float speed, int damage, float radius)
   {
     attackSpeed = speed;
     attackDamage = damage;
@@ -35,18 +35,9 @@ public abstract class Attack : MonoBehaviour
   }
 
 
-  protected virtual void ExecuteAttack()
+  public virtual void ExecuteAttack()
   {
-    if (attackTimer > 0)
-    {
-      Debug.Log("Cooldown attack");
-      return;
-    }
-    if (IsAttacking)
-    {
-      Debug.Log("Wait before attacking");
-      return;
-    }
+
     OnAttacking?.Invoke();
     IsAttacking = true;
     attackTimer = attackSpeed;
