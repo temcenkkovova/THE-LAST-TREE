@@ -13,7 +13,7 @@ public abstract class Attack : MonoBehaviour
 
   public event Action OnAttacking;
 
-  protected virtual void Update()
+  public virtual void Update()
   {
     if (attackTimer > 0)
 
@@ -38,9 +38,9 @@ public abstract class Attack : MonoBehaviour
   public virtual void ExecuteAttack()
   {
 
-    OnAttacking?.Invoke();
+
     IsAttacking = true;
     attackTimer = attackSpeed;
-
+    OnAttacking?.Invoke();
   }
 }

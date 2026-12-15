@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class TowerAttack : Attack
@@ -5,16 +6,31 @@ public class TowerAttack : Attack
 
   private TowerTargetSystem towerTargetSystem;
 
+  public Projectile projectilePrefab;
+  public Transform projectileStartPoint;
+  private int startProjectileNumbers = 10;
+  private List<Projectile> createdProjectiles = new List<Projectile>();
   void Awake()
   {
     towerTargetSystem = GetComponent<TowerTargetSystem>();
   }
 
-  void OnEnable()
+  void Start()
   {
-    if (towerTargetSystem != null)
-      towerTargetSystem.OnTargetChanged += TryAttack;
+    CreateProjectiles();
   }
+
+  public override void Update()
+  {
+    base.Update();
+    if (towerTargetSystem.CurrentTarget == null) return;
+    if (attackTimer <= 0)
+    {
+      IsAttacking = false;
+    }
+    TryAttack();
+  }
+
 
   public override void ExecuteAttack()
   {
@@ -22,7 +38,7 @@ public class TowerAttack : Attack
 
   }
 
-  public void TryAttack(EnemyEntity targetEnemy)
+  public void TryAttack()
   {
     if (attackTimer > 0)
     {
@@ -34,14 +50,33 @@ public class TowerAttack : Attack
       Debug.Log("Wait before attacking");
       return;
     }
+
+
+    Shoot(towerTargetSystem.CurrentTarget.transform);
     ExecuteAttack();
   }
-
-
-
-  void OnDisable()
+  public void Shoot(Transform trTransform)
   {
-    if (towerTargetSystem != null)
-      towerTargetSystem.OnTargetChanged -= TryAttack;
+    foreach (Projectile pr in createdProjectiles)
+    {
+      if (pr.IsActive) continue;
+      pr.ActivateProjectile(trTransform, projectileStartPoint.position);
+      break;
+
+
+    }
   }
+
+  public void CreateProjectiles()
+  {
+    for (int i = 0; i < startProjectileNumbers; i++)
+    {
+      Projectile projectile = Instantiate(projectilePrefab, projectileStartPoint);
+      projectile.DeactivateProjectile();
+      createdProjectiles.Add(projectile);
+    }
+  }
+
+
+
 }

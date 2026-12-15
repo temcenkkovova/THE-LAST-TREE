@@ -16,7 +16,7 @@ public class EnemyEntity : MonoBehaviour
   private EnemyMovement enemyMovement;
   private EnemyAttack enemyAttack;
 
-  public static List<EnemyEntity> enemies;
+  public static List<EnemyEntity> enemies = new List<EnemyEntity>();
 
   public ProjectileCollider projectileCollider;
   void Awake()

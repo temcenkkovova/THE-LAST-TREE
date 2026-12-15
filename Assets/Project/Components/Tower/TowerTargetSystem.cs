@@ -4,45 +4,61 @@ using UnityEngine;
 
 public class TowerTargetSystem : MonoBehaviour
 {
-  private float radiusSqr;
+  private float radius = 3f; // сюда записать реальный радиус атаки башни 
   private EnemyEntity currentTarget;
+  public EnemyEntity CurrentTarget => IsValidTarget(currentTarget) ? currentTarget : null;
   private float checkTimer;
-  public float checkInterval = 0.5f;
+  public float checkInterval = 0.2f;
   public event Action<EnemyEntity> OnTargetChanged;
 
   void Update()
   {
     checkTimer += Time.deltaTime;
-    if (checkTimer >= checkInterval)
-    {
-      checkTimer = 0;
-      if (currentTarget == null || (currentTarget.transform.position - transform.position).sqrMagnitude > radiusSqr)
-      {
-        FindClosestEnemy();
-      }
+    if (checkTimer < checkInterval)
+      return;
 
-    }
+    checkTimer = 0;
+    if (CurrentTarget == null)
+      FindClosestEnemy();
   }
   public void FindClosestEnemy()
   {
-    List<EnemyEntity> activeEnemies = EnemyEntity.enemies;
+    List<EnemyEntity> enemiesPool = EnemyEntity.enemies;
     EnemyEntity target = null;
-    float closestDistance = float.MaxValue;
 
-    foreach (EnemyEntity enemy in activeEnemies)
+    float radiusSqr = radius * radius;
+    float closestDistanceSqr = float.PositiveInfinity;
+
+    Vector3 towerPosition = transform.position;
+
+    foreach (EnemyEntity enemy in enemiesPool)
     {
-      float dist = (enemy.transform.position - transform.position).sqrMagnitude;
 
-      if (dist < radiusSqr && dist < closestDistance)
-      {
-        closestDistance = dist;
-        target = enemy;
-      }
+      if (enemy == null || !enemy.isActiveAndEnabled)
+        continue;
+      float distanceSqr = (enemy.transform.position - transform.position).sqrMagnitude;
+
+      if (distanceSqr > radiusSqr || distanceSqr >= closestDistanceSqr)
+        continue;
+
+      closestDistanceSqr = distanceSqr;
+      target = enemy;
+
     }
     if (target != currentTarget)
     {
       currentTarget = target;
       OnTargetChanged?.Invoke(currentTarget);
     }
+  }
+
+  private bool IsValidTarget(EnemyEntity enemy)
+  {
+    if (enemy == null || !enemy.isActiveAndEnabled)
+      return false;
+
+    float distanceSqr = (enemy.transform.position - transform.position).sqrMagnitude;
+
+    return distanceSqr <= radius * radius;
   }
 }

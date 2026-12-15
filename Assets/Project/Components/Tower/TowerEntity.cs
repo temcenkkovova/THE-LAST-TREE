@@ -1,11 +1,14 @@
+using DG.Tweening;
 using UnityEngine;
 
 public class TowerEntity : MonoBehaviour
 {
 
-  private int AttackDamage;
-  private float AttackSpeed;
-  private float AttackRadius;
+  private int AttackDamage = 20;
+  private float AttackSpeed = 2;
+  private float AttackRadius = 5;
+  public Transform towerAttackRadiusAreaVisual;
+
 
   private TowerAttack towerAttack;
 
@@ -18,6 +21,9 @@ public class TowerEntity : MonoBehaviour
   {
     if (towerAttack != null)
       towerAttack.Init(AttackSpeed, AttackDamage, AttackRadius);
+
+    towerAttackRadiusAreaVisual.DOScale(AttackRadius, 0.1f);
+
   }
 
 }

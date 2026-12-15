@@ -40,7 +40,7 @@ public class EnemyAttack : Attack
   }
 
 
-  protected override void Update()
+  public override void Update()
   {
     base.Update();
     if (enemyMovement == null) return;
