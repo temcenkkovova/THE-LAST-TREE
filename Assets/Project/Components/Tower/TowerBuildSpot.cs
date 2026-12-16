@@ -12,9 +12,9 @@ public class TowerBuildSpot : MonoBehaviour
     towerBuildPosition = pos;
   }
 
-  public bool CanBuild()
+  public bool CheckOccupiedStatus()
   {
-    return !isOccupied;
+    return isOccupied;
   }
 
   public Vector3 GetBuildPosition()

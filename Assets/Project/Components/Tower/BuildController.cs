@@ -4,14 +4,16 @@ public class BuildController : MonoBehaviour
 {
   // checks build condition
   public TowerEntity towerPrefab;
+  public float towerCost = 15f;
 
   public void TryBuild(TowerBuildSpot spot)
   {
-    if (spot.CanBuild())
+    if (!spot.CheckOccupiedStatus() && LifeEnergyController.IsEnoughEnergy(towerCost))
     {
+      LifeEnergyController.ReduceEnergy(towerCost);
       TowerEntity tower = Instantiate(towerPrefab, spot.GetBuildPosition(), Quaternion.identity); // for future I can save spot in towerComponent if i want to sell tower
       spot.HideSpot();
-      Debug.Log("built");
+
     }
   }
 }
