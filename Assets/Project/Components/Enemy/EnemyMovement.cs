@@ -3,12 +3,14 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class EnemyMovement : MonoBehaviour
+public class EnemyMovement : MonoBehaviour, ISlowable
 {
   private EnemyTarget enemyTarget;
   private bool isMoving = false;
   public float MoveSpeed { get; private set; } = 0;
+  private float SlowMoveSpeed = 0;
   public float Radius { get; private set; } = 0;
+  private bool HasSlow = false;
 
   public bool IsInAttackRadius = false;
   void Awake()
@@ -25,6 +27,23 @@ public class EnemyMovement : MonoBehaviour
   {
     if (enemyTarget == null) return;
     MoveToTarget();
+  }
+  public void SetSlow(float slowPercentage)
+  {
+    if (HasSlow) return;
+
+    Debug.Log("tt");
+    SlowMoveSpeed = MoveSpeed * slowPercentage;
+    Debug.Log(SlowMoveSpeed);
+    HasSlow = true;
+  }
+
+  public void RemoveSlow()
+  {
+
+    SlowMoveSpeed = 0;
+    HasSlow = false;
+
   }
   public void MoveToTarget()
   {
@@ -49,8 +68,8 @@ public class EnemyMovement : MonoBehaviour
       isMoving = false;
       return;
     }
-
-    transform.position = Vector3.MoveTowards(transform.position, target, MoveSpeed * Time.deltaTime);
+    float currentSpeed = HasSlow ? SlowMoveSpeed : MoveSpeed;
+    transform.position = Vector3.MoveTowards(transform.position, target, currentSpeed * Time.deltaTime);
     IsInAttackRadius = false;
     transform.rotation = Quaternion.LookRotation(delta);
     isMoving = true;

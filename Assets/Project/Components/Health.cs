@@ -6,6 +6,7 @@ using UnityEngine;
 public class Health : MonoBehaviour, IDamageable
 {
   public int CurrentHealth { get; private set; }
+  public int MaxHealth { get; private set; }
   public event Action<int> OnHealthChanged;
   public event Action OnDead;
   private bool IsDead;
@@ -13,6 +14,7 @@ public class Health : MonoBehaviour, IDamageable
   public void Init(int startHealth)
   {
     CurrentHealth = startHealth;
+    MaxHealth = startHealth;
     OnHealthChanged?.Invoke(CurrentHealth);
   }
 
