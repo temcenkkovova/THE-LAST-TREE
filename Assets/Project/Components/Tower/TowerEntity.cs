@@ -4,7 +4,7 @@ using UnityEngine;
 public class TowerEntity : MonoBehaviour
 {
 
-  private int AttackDamage = 20;
+  private int AttackDamage = 50;
   private float AttackSpeed = 2;
   private float AttackRadius = 5;
   public Transform towerAttackRadiusAreaVisual;

@@ -282,7 +282,7 @@ Transform:
   m_GameObject: {fileID: 4703479618310403405}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.219, z: 0.21500015}
+  m_LocalPosition: {x: 0, y: 1.35, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -299,6 +299,7 @@ GameObject:
   - component: {fileID: 6770205501857639498}
   - component: {fileID: 130693775901658737}
   - component: {fileID: 3499845380400166120}
+  - component: {fileID: 4013693537475193720}
   m_Layer: 9
   m_Name: Tower
   m_TagString: Untagged
@@ -315,7 +316,7 @@ Transform:
   m_GameObject: {fileID: 5408183160400649573}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.91, y: -0, z: -4.39}
+  m_LocalPosition: {x: 0, y: -0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -336,6 +337,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91acc614afd419f4e996143d176e0c5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerEntity
+  towerAttackRadiusAreaVisual: {fileID: 7000469808693750101}
 --- !u!114 &3499845380400166120
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -349,6 +351,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerTargetSystem
   checkInterval: 0.2
+--- !u!114 &4013693537475193720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5408183160400649573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a17a4c55c81e9fc42810c5c5d006d580, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerAttack
+  attackTimer: 0
+  IsAttacking: 0
+  projectileCollider: {fileID: 0}
+  projectilePrefab: {fileID: 3894850213307622368, guid: 4757769cfd3e5704eb29cb76d3a94ba7, type: 3}
+  projectileStartPoint: {fileID: 1535871225720459557}
 --- !u!1 &5837344184393209497
 GameObject:
   m_ObjectHideFlags: 0
@@ -378,7 +397,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0.01, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8017546255149414883}

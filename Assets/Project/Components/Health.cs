@@ -25,8 +25,13 @@ public class Health : MonoBehaviour, IDamageable
     {
       IsDead = true;
       OnDead?.Invoke();
+      Die();
       return;
     }
+
+  }
+  public virtual void Die()
+  {
 
   }
 }

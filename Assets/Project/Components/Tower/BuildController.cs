@@ -1,0 +1,17 @@
+using UnityEngine;
+
+public class BuildController : MonoBehaviour
+{
+  // checks build condition
+  public TowerEntity towerPrefab;
+
+  public void TryBuild(TowerBuildSpot spot)
+  {
+    if (spot.CanBuild())
+    {
+      TowerEntity tower = Instantiate(towerPrefab, spot.GetBuildPosition(), Quaternion.identity); // for future I can save spot in towerComponent if i want to sell tower
+      spot.HideSpot();
+      Debug.Log("built");
+    }
+  }
+}

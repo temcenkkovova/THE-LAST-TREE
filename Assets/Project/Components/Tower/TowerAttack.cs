@@ -60,7 +60,7 @@ public class TowerAttack : Attack
     foreach (Projectile pr in createdProjectiles)
     {
       if (pr.IsActive) continue;
-      pr.ActivateProjectile(trTransform, projectileStartPoint.position);
+      pr.ActivateProjectile(trTransform, projectileStartPoint.position, attackDamage);
       break;
 
 

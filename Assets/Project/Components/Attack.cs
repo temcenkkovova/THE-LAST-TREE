@@ -4,7 +4,7 @@ using UnityEngine;
 public abstract class Attack : MonoBehaviour
 {
   private float attackSpeed;
-  private int attackDamage;
+  public int attackDamage { get; private set; }
   private float attackRadius;
   public float attackTimer;
 
