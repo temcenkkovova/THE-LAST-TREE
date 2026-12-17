@@ -13,7 +13,7 @@ public class EnemyMovement : MonoBehaviour, ISlowable
   private bool HasSlow = false;
 
   public bool IsInAttackRadius = false;
-  void Awake()
+  void Start()
   {
     enemyTarget = GetComponent<EnemyTarget>();
   }
@@ -32,7 +32,7 @@ public class EnemyMovement : MonoBehaviour, ISlowable
   {
     if (HasSlow) return;
 
-    Debug.Log("tt");
+
     SlowMoveSpeed = MoveSpeed * slowPercentage;
     Debug.Log(SlowMoveSpeed);
     HasSlow = true;
