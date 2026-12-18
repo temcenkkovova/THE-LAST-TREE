@@ -61,7 +61,7 @@ public class EnemyWaveController : MonoBehaviour
 
   private IEnumerator SpawnCoroutine()
   {
-    List<TreeSpawnGroup> groups = new List<TreeSpawnGroup>(treesManager.treeSpawnGroups);
+    List<TreeSpawnGroup> groups = new List<TreeSpawnGroup>(TreesManager.treeSpawnGroups);
     for (int i = 0; i < maxEnemyPerGroupSpawn; i++)
     {
       foreach (TreeSpawnGroup group in groups)

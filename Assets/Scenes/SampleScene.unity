@@ -217,7 +217,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7042510
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1454,10 +1454,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b6c0133f76d5d4d807d2484b0a0604, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreesManager
-  treeSpawnGroups:
+  selectionPanelController: {fileID: 1765114549}
+  groups:
   - {fileID: 212186768}
   - {fileID: 5960300}
-  selectionPanelController: {fileID: 1765114549}
 --- !u!4 &984794216
 Transform:
   m_ObjectHideFlags: 0

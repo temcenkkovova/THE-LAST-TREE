@@ -34,7 +34,7 @@ public class EnemyMovement : MonoBehaviour, ISlowable
 
 
     SlowMoveSpeed = MoveSpeed * slowPercentage;
-    Debug.Log(SlowMoveSpeed);
+
     HasSlow = true;
   }
 
