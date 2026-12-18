@@ -7,6 +7,7 @@ public class TreeEntity : MonoBehaviour, ISelectable
     private TreeHealth treeHealth;
     private int defaultHealth = 50;
     public int Level { get; private set; }
+    public float awakeAddEnergy = 75;
 
 
     public bool IsActive;
@@ -35,7 +36,8 @@ public class TreeEntity : MonoBehaviour, ISelectable
 
     private void HandleTreeDead()
     {
-        IsActive = false;
+        SetTreeStatus(false);
+        LifeEnergyController.ReduceEnergy(awakeAddEnergy);
     }
 
     void OnDisable()

@@ -34,7 +34,7 @@ public class LifeEnergyController : MonoBehaviour
   {
     currentEnergy += energyAmount;
 
-    if (currentEnergy > 100) currentEnergy = 100;
+
 
     OnEnergyChanged?.Invoke(currentEnergy);
 

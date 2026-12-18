@@ -7,18 +7,26 @@ public class ShowedDataInfo
   public string title;
   public int level;
   public bool isActive;
+  public float awakenCost;
+  public float currentEnergy;
 
-  public ShowedDataInfo(string title = null, int level = 0, bool isActive = false)
+
+  public ShowedDataInfo(string title = null, int level = 0, bool isActive = false, float awakenCost = 0, float currentEnergy = 0)
   {
     this.title = title;
     this.level = level;
     this.isActive = isActive;
+    this.awakenCost = awakenCost;
+    this.currentEnergy = currentEnergy;
+
   }
 }
 public class SelectionPanelController : MonoBehaviour
 {
 
   public event Action<ShowedDataInfo> OnShowPanel;
+  public event Action OnHidePanel;
+  private TreeEntity currentTreeSelected;
 
 
   public void Show(ISelectable selectable)
@@ -28,10 +36,11 @@ public class SelectionPanelController : MonoBehaviour
     {
       case TreeEntity:
         TreeEntity tree = selectable as TreeEntity;
-        if (tree.IsActive)
-        {
-          data = new ShowedDataInfo(tree.name, tree.Level, tree.IsActive);
-        }
+        currentTreeSelected = tree;
+        TreeHealth treeHealth = tree.GetComponent<TreeHealth>();
+
+        data = new ShowedDataInfo(tree.name, tree.Level, tree.IsActive, tree.awakeAddEnergy, treeHealth.CurrentHealth);
+
 
         OnShowPanel?.Invoke(data);
         break;
@@ -49,6 +58,12 @@ public class SelectionPanelController : MonoBehaviour
 
   public void Hide()
   {
+    currentTreeSelected = null;
+    OnHidePanel?.Invoke();
+  }
 
+  public TreeEntity GetCurrentSelectedTree()
+  {
+    return currentTreeSelected;
   }
 }
