@@ -1,16 +1,26 @@
+using System;
 using UnityEngine;
 
-public class TreeEntity : MonoBehaviour
+public class TreeEntity : MonoBehaviour, ISelectable
 {
     public int MaxTowerAmount { get; private set; }
     private TreeHealth treeHealth;
     private int defaultHealth = 50;
+    public int Level { get; private set; }
+
 
     public bool IsActive;
+    public event Action<bool> OnTreeStatusChanged;
+
 
     void Awake()
     {
         treeHealth = GetComponent<TreeHealth>();
+
+    }
+    void Start()
+    {
+        SetTreeStatus(IsActive);
     }
 
     void OnEnable()
@@ -20,6 +30,7 @@ public class TreeEntity : MonoBehaviour
             treeHealth.Init(defaultHealth);
             treeHealth.OnDead += HandleTreeDead;
         }
+
     }
 
     private void HandleTreeDead()
@@ -31,5 +42,12 @@ public class TreeEntity : MonoBehaviour
     {
         if (treeHealth != null)
             treeHealth.OnDead -= HandleTreeDead;
+    }
+
+    public void SetTreeStatus(bool newStatus)
+    {
+        IsActive = newStatus;
+        OnTreeStatusChanged?.Invoke(IsActive);
+
     }
 }

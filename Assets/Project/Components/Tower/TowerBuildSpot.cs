@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class TowerBuildSpot : MonoBehaviour
+public class TowerBuildSpot : MonoBehaviour, ISelectable
 {
 
   public Vector3 towerBuildPosition;

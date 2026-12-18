@@ -28,7 +28,7 @@ public class InputsController : MonoBehaviour
 
   public void LeftMousePressed(InputAction.CallbackContext context)
   {
-    Debug.Log("qas");
+
     Vector2 mousePos = Mouse.current.position.ReadValue();
 
     OnLeftMousePressed?.Invoke(mousePos);
