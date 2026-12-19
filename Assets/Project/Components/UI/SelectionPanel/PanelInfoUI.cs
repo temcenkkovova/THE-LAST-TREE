@@ -3,45 +3,76 @@ using UnityEngine;
 
 public class PanelInfoUI : MonoBehaviour
 {
-  public TMP_Text titleField;
-  public TMP_Text levelField;
-  public TMP_Text treeEnergy; // health
-  public TMP_Text costAwakeField;
-  public TMP_Text awakenDescription;
 
-  public GameObject awakeBtn;
+  public ActiveTreeUIPanel activeTreeUIPanelPrefab;
+  public AwakeTreeUIPanel awakeTreeUIPanelPrefab;
+  public ActiveTowerUIPanel activeTowerUIPanelPrefab;
+  public BuildTowerUIPanel buildTowerUIPanelPrefab;
+  public TreesManager treesManager;
+  private AwakeTreeUIPanel currentAwakeTreePanel;
+
+
 
   // На будущее сделать две отдельные панели одну для активного дерева другую для неактивного
   public void Init(ShowedDataInfo dataInfo)
   {
-    ResetFields();
+    if (currentAwakeTreePanel != null)
+      currentAwakeTreePanel.OnAwakeClicked -= HandleClickAwakeBtn;
+    //ResetFields();
+    foreach (Transform child in this.transform)
+    {
+      if (child.tag == "Panel")
+      {
+        Destroy(child.gameObject);
+      }
+    }
     gameObject.SetActive(true);
 
-    if (!dataInfo.isActive)
-    {
+    if (dataInfo == null) return;
 
-      awakeBtn.SetActive(true);
-      titleField.text = "Dormant Tree";
-      awakenDescription.text = "Restore this tree to grow a green zone";
-      costAwakeField.text = dataInfo.awakenCost.ToString();
-    }
-    else
+    ParentInfoType type = dataInfo.parentInfoType;
+    switch (type)
     {
-      titleField.text = dataInfo.title;
-      levelField.text = dataInfo.level.ToString();
-      treeEnergy.text = dataInfo.currentEnergy.ToString();
-      awakeBtn.SetActive(false);
+      case ParentInfoType.Tower:
+        if (dataInfo.isActive)
+        {
+          ActiveTowerUIPanel activeTowerUI = Instantiate(activeTowerUIPanelPrefab, transform);
+          activeTowerUI.Init(dataInfo);
+
+        }
+        else
+        {
+          BuildTowerUIPanel buildTowerUIPanel = Instantiate(buildTowerUIPanelPrefab, transform);
+          buildTowerUIPanel.Init(dataInfo);
+        }
+        break;
+      case ParentInfoType.Tree:
+        if (dataInfo.isActive)
+        {
+          ActiveTreeUIPanel activeTreeUIPanel = Instantiate(activeTreeUIPanelPrefab, transform);
+          activeTreeUIPanel.Init(dataInfo);
+        }
+        else
+        {
+          AwakeTreeUIPanel awakeTreeUIPanel = Instantiate(awakeTreeUIPanelPrefab, transform);
+          awakeTreeUIPanel.Init(dataInfo);
+          currentAwakeTreePanel = awakeTreeUIPanel;
+          currentAwakeTreePanel.OnAwakeClicked += HandleClickAwakeBtn;
+
+        }
+        break;
+
     }
+
   }
-
-
-  private void ResetFields()
+  void OnDisable()
   {
-    titleField.text = "";
-    levelField.text = "";
-    treeEnergy.text = "";
-    costAwakeField.text = "";
-    awakenDescription.text = "";
+    if (currentAwakeTreePanel != null)
+      currentAwakeTreePanel.OnAwakeClicked -= HandleClickAwakeBtn;
+  }
+  public void HandleClickAwakeBtn()
+  {
+    treesManager.AwakeTree();
   }
   public void Hide()
   {

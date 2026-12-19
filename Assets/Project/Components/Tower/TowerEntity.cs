@@ -1,12 +1,13 @@
 using DG.Tweening;
 using UnityEngine;
 
-public class TowerEntity : MonoBehaviour
+public class TowerEntity : MonoBehaviour, ISelectable
 {
 
-  private int AttackDamage = 50;
-  private float AttackSpeed = 2;
-  private float AttackRadius = 5;
+  public int AttackDamage { get; private set; } = 50;
+  public float AttackSpeed { get; private set; } = 2;
+  public float AttackRadius { get; private set; } = 5;
+  public int Level { get; private set; }
   public Transform towerAttackRadiusAreaVisual;
 
 

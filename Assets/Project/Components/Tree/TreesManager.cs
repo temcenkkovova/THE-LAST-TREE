@@ -7,7 +7,7 @@ public class TreesManager : MonoBehaviour
   public SelectionPanelController selectionPanelController;
   public List<TreeSpawnGroup> groups;
 
-  void Start()
+  void Awake()
   {
     treeSpawnGroups = new List<TreeSpawnGroup>(groups);
   }
