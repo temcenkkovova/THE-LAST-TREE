@@ -8,6 +8,7 @@ public class InputsController : MonoBehaviour
 
   static public event Action<Vector2> OnLeftMousePressed;
   static public event Action<Vector2> OnMouseDragging;
+  static public event Action OnFocusButtonPressed;
   private InputSystem_Actions inputActions;
   public Vector2 mousePosition;
   private float dragThreshold = 5f;
@@ -47,6 +48,7 @@ public class InputsController : MonoBehaviour
   {
     inputActions.UI.Click.performed += OnPress;
     inputActions.UI.Click.canceled += OnRelease;
+    inputActions.Player.Focus.performed += OnFocus;
 
     inputActions.Enable();
 
@@ -55,8 +57,13 @@ public class InputsController : MonoBehaviour
   {
     inputActions.UI.Click.performed -= OnPress;
     inputActions.UI.Click.canceled -= OnRelease;
+    inputActions.Player.Focus.performed -= OnFocus;
     inputActions.Disable();
 
+  }
+  public void OnFocus(InputAction.CallbackContext context)
+  {
+    OnFocusButtonPressed?.Invoke();
   }
   public void OnPress(InputAction.CallbackContext context)
   {

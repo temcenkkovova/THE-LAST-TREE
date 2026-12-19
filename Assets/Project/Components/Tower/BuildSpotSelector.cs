@@ -1,3 +1,4 @@
+using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -24,7 +25,7 @@ public class BuildSpotSelector : MonoBehaviour
   {
 
     if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
-
+    CameraTargetFocusManager.ResetFocusTarget();
     Ray ray = gameplayCamera.ScreenPointToRay(mousePos);
     int clickMask = buildSpotLayer.value | selectableLayer.value;
 
@@ -46,7 +47,11 @@ public class BuildSpotSelector : MonoBehaviour
     if (selectable != null)
       selectionPanelController.Show(selectable);
 
-
+    if (selectable as TreeEntity)
+    {
+      TreeEntity tree = hit.collider.GetComponent<TreeEntity>();
+      CameraTargetFocusManager.SetNewTarget(tree);
+    }
 
 
   }
