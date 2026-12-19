@@ -893,7 +893,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0.3420201, y: 0, z: 0, w: 0.9396927}
-  m_LocalPosition: {x: 0, y: 20, z: -25}
+  m_LocalPosition: {x: 6, y: 20, z: -20}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1595,6 +1595,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1193929701}
   m_CullTransparentMesh: 1
+--- !u!1 &1277330694
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1277330695}
+  m_Layer: 0
+  m_Name: CameraRig
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1277330695
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1277330694}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.3420201, y: 0, z: 0, w: 0.9396927}
+  m_LocalPosition: {x: 6, y: 20, z: -20}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1774374412}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 40, y: 0, z: 0}
 --- !u!1 &1333909303
 GameObject:
   m_ObjectHideFlags: 0
@@ -2249,6 +2281,7 @@ GameObject:
   - component: {fileID: 1765114547}
   - component: {fileID: 1765114548}
   - component: {fileID: 1765114549}
+  - component: {fileID: 1765114550}
   m_Layer: 0
   m_Name: Manager
   m_TagString: Untagged
@@ -2297,6 +2330,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9580bae5c5c2e1243a476a88c140d752, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputsController
+  mousePosition: {x: 0, y: 0}
 --- !u!114 &1765114548
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2321,6 +2355,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 892a05a53ecc2994db484eacb10cac05, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectionPanelController
+--- !u!114 &1765114550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1765114544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 124fdde870c62d9449904858f712ebe9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraController
+  cameraRig: {fileID: 1277330695}
 --- !u!1 &1774374410
 GameObject:
   m_ObjectHideFlags: 0
@@ -2389,13 +2436,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1774374410}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.3420201, y: 0, z: 0, w: 0.9396927}
-  m_LocalPosition: {x: 0, y: 20, z: -25}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 40, y: 0, z: 0}
+  m_Father: {fileID: 1277330695}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1896001763
 GameObject:
   m_ObjectHideFlags: 0
@@ -2887,7 +2934,6 @@ SceneRoots:
   - {fileID: 330585546}
   - {fileID: 410087041}
   - {fileID: 832575519}
-  - {fileID: 1774374412}
   - {fileID: 108274470}
   - {fileID: 9037282604192699894}
   - {fileID: 5960299}
@@ -2897,3 +2943,4 @@ SceneRoots:
   - {fileID: 116919413}
   - {fileID: 31510989}
   - {fileID: 984794216}
+  - {fileID: 1277330695}
