@@ -3,14 +3,16 @@ using UnityEngine;
 
 public class EnemyEntity : MonoBehaviour
 {
-  private int defaultHealth = 100;
+  private int defaultHealth = 90;
 
-  private int defaultAttackDamage = 5;
+  private int defaultAttackDamage = 10;
 
-  private float defaultMoveSpeed = 2f;
-  private float defaultAttackSpeed = 2f;
+  private float defaultMoveSpeed = 2.3f;
+  private float defaultAttackSpeed = 2.2f;
 
   private float defaultAttackRadius = 1f;
+
+  private int rewardCost = 3;
 
   private EnemyHealth enemyHealth;
   private EnemyMovement enemyMovement;

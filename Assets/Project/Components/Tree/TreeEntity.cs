@@ -5,10 +5,14 @@ public class TreeEntity : MonoBehaviour, ISelectable
 {
     public int MaxTowerAmount { get; private set; }
     private TreeHealth treeHealth;
-    public int defaultHealth { get; private set; } = 100;
+    public int defaultHealth { get; private set; } = 420;
     public int Level { get; private set; }
     public float awakeAddEnergy = 75;
-    public float incomeEnergy = 5f;
+    public float incomeEnergy = 0.7f;
+
+    public float secondAwakeEnergy;
+    public float secondAwakeHealth;
+    public bool IsSecondAwake = false;
 
 
     public bool IsActive;
@@ -23,6 +27,9 @@ public class TreeEntity : MonoBehaviour, ISelectable
     void Start()
     {
         SetTreeStatus(IsActive);
+        secondAwakeEnergy = awakeAddEnergy * 0.2f;
+        secondAwakeHealth = defaultHealth * 0.4f;
+
     }
 
     void OnEnable()
@@ -39,6 +46,8 @@ public class TreeEntity : MonoBehaviour, ISelectable
     {
         SetTreeStatus(false);
         LifeEnergyController.ReduceEnergy(awakeAddEnergy);
+        LifeEnergyController.ReduceEnergyIncome(incomeEnergy);
+        IsSecondAwake = true;
     }
 
     void OnDisable()

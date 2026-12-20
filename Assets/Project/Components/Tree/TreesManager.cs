@@ -78,7 +78,7 @@ public class TreesManager : MonoBehaviour
 
 
     LifeEnergyController.ReduceEnergy(healTreeCost);
-    int healPercentage = (int)(treeHealth.CurrentHealth * 0.4f);
+    int healPercentage = (int)(treeHealth.MaxHealth * 0.3f);
 
     treeHealth.Heal(healPercentage);
 

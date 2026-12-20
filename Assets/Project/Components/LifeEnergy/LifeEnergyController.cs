@@ -12,7 +12,7 @@ public class LifeEnergyController : MonoBehaviour
   static public event Action<float> OnEnergyChanged;
 
   static public event Action OnReachedZeroEnergy;
-  static public float CurrentEnergyIncome { get; private set; } = 2.5f;
+  static public float CurrentEnergyIncome { get; private set; } = 0.3f;
   static public event Action<float> OnIncomeChanged;
   private int incomeInterval = 1;
 
@@ -32,7 +32,7 @@ public class LifeEnergyController : MonoBehaviour
 
   void Start()
   {
-    currentEnergy = 100f;
+    currentEnergy = 150f;
     OnEnergyChanged?.Invoke(currentEnergy);
     StartCoroutine(energyIncomeCoroutine());
   }

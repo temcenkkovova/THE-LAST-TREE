@@ -31,7 +31,7 @@ public class GameplayNotificationController : MonoBehaviour
   {
     NotificationInfo info = new NotificationInfo
     {
-      notification = "The tree awakes and energy per second was increased"
+      notification = "The tree has awakened! Energy income increased."
     };
     OnNotification?.Invoke(info);
   }
@@ -39,7 +39,7 @@ public class GameplayNotificationController : MonoBehaviour
   {
     NotificationInfo info = new NotificationInfo
     {
-      notification = "The tower was built"
+      notification = "Tower built successfully!"
     };
     OnNotification?.Invoke(info);
   }
@@ -47,7 +47,7 @@ public class GameplayNotificationController : MonoBehaviour
   {
     NotificationInfo info = new NotificationInfo
     {
-      notification = $"The {wave} wave was started"
+      notification = $"Wave {wave} has begun!"
     };
     OnNotification?.Invoke(info);
   }

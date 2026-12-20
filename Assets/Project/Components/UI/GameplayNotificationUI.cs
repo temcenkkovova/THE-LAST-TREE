@@ -6,19 +6,20 @@ public class GameplayNotificationUI : MonoBehaviour
 {
   public GameplayNotificationController gameplayNotification;
   public TMP_Text notificationField;
+  public Transform notificationPanel;
 
   private Vector3 startScale;
   private Sequence notificationSequence;
-  [SerializeField] private float displayDuration = 2f;
+  [SerializeField] private float displayDuration = 1f;
   [SerializeField] private float animationDuration = 0.3f;
 
 
   private void Awake()
   {
-    startScale = notificationField.transform.localScale;
+    startScale = notificationPanel.transform.localScale;
 
-    notificationField.transform.localScale = Vector3.zero;
-    notificationField.gameObject.SetActive(false);
+    notificationPanel.transform.localScale = Vector3.zero;
+    notificationPanel.gameObject.SetActive(false);
   }
 
 
@@ -41,12 +42,12 @@ public class GameplayNotificationUI : MonoBehaviour
     notificationSequence?.Kill();
 
     notificationField.text = info.notification;
-    notificationField.gameObject.SetActive(true);
+    notificationPanel.gameObject.SetActive(true);
 
     notificationSequence = DOTween.Sequence();
 
     notificationSequence.Append(
-        notificationField.transform
+        notificationPanel.transform
             .DOScale(startScale, animationDuration)
             .SetEase(Ease.OutBack)
     );
@@ -54,14 +55,15 @@ public class GameplayNotificationUI : MonoBehaviour
     notificationSequence.AppendInterval(displayDuration);
 
     notificationSequence.Append(
-        notificationField.transform
+        notificationPanel.transform
             .DOScale(Vector3.zero, animationDuration)
             .SetEase(Ease.InBack)
     );
 
     notificationSequence.OnComplete(() =>
     {
-      notificationField.gameObject.SetActive(false);
+      notificationField.text = "";
+      notificationPanel.gameObject.SetActive(false);
     });
 
   }

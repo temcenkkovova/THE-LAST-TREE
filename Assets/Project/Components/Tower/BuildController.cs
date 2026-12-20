@@ -5,7 +5,7 @@ public class BuildController : MonoBehaviour
 {
   // checks build condition
   public TowerEntity towerPrefab;
-  public float towerCost = 15f;
+  public float towerCost = 50f;
   public event Action OnBuildTower;
 
   public void TryBuild(TowerBuildSpot spot)

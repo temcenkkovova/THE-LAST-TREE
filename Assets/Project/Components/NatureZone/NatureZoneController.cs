@@ -4,7 +4,7 @@ using UnityEngine;
 public class NatureZoneController : MonoBehaviour
 {
 
-  public float defaultRadiusZone = 8f;
+  public float defaultRadiusZone = 10f;
   public float slowMovementPercentage { get; private set; } = 0.6f;
 
   public Transform naturalZoneVisualTr;

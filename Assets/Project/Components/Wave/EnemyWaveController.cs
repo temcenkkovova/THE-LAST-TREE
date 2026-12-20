@@ -9,9 +9,9 @@ public class EnemyWaveController : MonoBehaviour
 
   public EnemyEntity enemyPrefab;
 
-  public int maxEnemyPerGroupSpawn = 10;
+  public int maxEnemyPerGroupSpawn = 6;
 
-  public float spawnIntervalBetweenSingleEnemy = 2f;
+  public float spawnIntervalBetweenSingleEnemy = 3.2f;
   public float spawnIntervalBetweenGroup = 15f;
   public float spawnGroupTimer = 0;
   public event Action<float> OnSpawnGroupTimerChanged;
@@ -66,6 +66,7 @@ public class EnemyWaveController : MonoBehaviour
       yield return new WaitForSeconds(initialSpawnDelay);
       yield return SpawnCoroutine();
       yield return new WaitForSeconds(spawnGroupTimer);
+
     }
 
 
@@ -102,6 +103,8 @@ public class EnemyWaveController : MonoBehaviour
       if (i < maxEnemyPerGroupSpawn - 1)
         yield return new WaitForSeconds(spawnIntervalBetweenSingleEnemy);
     }
+    maxEnemyPerGroupSpawn++;
+    Debug.Log(maxEnemyPerGroupSpawn);
   }
 
 }
