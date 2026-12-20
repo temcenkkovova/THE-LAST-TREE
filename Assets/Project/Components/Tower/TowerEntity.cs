@@ -6,9 +6,10 @@ public class TowerEntity : MonoBehaviour, ISelectable
 
   public int AttackDamage { get; private set; } = 50;
   public float AttackSpeed { get; private set; } = 2;
-  public float AttackRadius { get; private set; } = 5;
+  public float AttackRadius { get; private set; } = 3.5f;
   public int Level { get; private set; }
   public Transform towerAttackRadiusAreaVisual;
+  private TowerTargetSystem towerTargetSystem;
 
 
   private TowerAttack towerAttack;
@@ -16,6 +17,7 @@ public class TowerEntity : MonoBehaviour, ISelectable
   void Awake()
   {
     towerAttack = GetComponent<TowerAttack>();
+    towerTargetSystem = GetComponent<TowerTargetSystem>();
   }
 
   void Start()
@@ -23,7 +25,15 @@ public class TowerEntity : MonoBehaviour, ISelectable
     if (towerAttack != null)
       towerAttack.Init(AttackSpeed, AttackDamage, AttackRadius);
 
-    towerAttackRadiusAreaVisual.DOScale(AttackRadius, 0.1f);
+    if (towerTargetSystem != null)
+    {
+      towerTargetSystem.Init(AttackRadius);
+
+    }
+
+
+    float diameter = AttackRadius * 2f;
+    towerAttackRadiusAreaVisual.localScale = new Vector3(diameter, diameter, 1f);
 
   }
 

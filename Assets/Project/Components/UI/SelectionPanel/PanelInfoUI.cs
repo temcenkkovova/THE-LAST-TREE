@@ -10,6 +10,7 @@ public class PanelInfoUI : MonoBehaviour
   public BuildTowerUIPanel buildTowerUIPanelPrefab;
   public TreesManager treesManager;
   private AwakeTreeUIPanel currentAwakeTreePanel;
+  private ActiveTreeUIPanel activeTreeUI;
 
 
 
@@ -18,6 +19,8 @@ public class PanelInfoUI : MonoBehaviour
   {
     if (currentAwakeTreePanel != null)
       currentAwakeTreePanel.OnAwakeClicked -= HandleClickAwakeBtn;
+    if (activeTreeUI != null)
+      activeTreeUI.OnHealBtnClicked -= HandleClickHealBtn;
     //ResetFields();
     foreach (Transform child in this.transform)
     {
@@ -51,6 +54,8 @@ public class PanelInfoUI : MonoBehaviour
         {
           ActiveTreeUIPanel activeTreeUIPanel = Instantiate(activeTreeUIPanelPrefab, transform);
           activeTreeUIPanel.Init(dataInfo);
+          activeTreeUI = activeTreeUIPanel;
+          activeTreeUI.OnHealBtnClicked += HandleClickHealBtn;
         }
         else
         {
@@ -69,10 +74,17 @@ public class PanelInfoUI : MonoBehaviour
   {
     if (currentAwakeTreePanel != null)
       currentAwakeTreePanel.OnAwakeClicked -= HandleClickAwakeBtn;
+
+    if (activeTreeUI != null)
+      activeTreeUI.OnHealBtnClicked -= HandleClickHealBtn;
   }
   public void HandleClickAwakeBtn()
   {
     treesManager.AwakeTree();
+  }
+  public void HandleClickHealBtn()
+  {
+    treesManager.RealizedTreeHeal();
   }
   public void Hide()
   {

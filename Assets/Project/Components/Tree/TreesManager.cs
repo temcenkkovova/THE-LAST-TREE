@@ -7,6 +7,8 @@ public class TreesManager : MonoBehaviour
   public SelectionPanelController selectionPanelController;
   public List<TreeSpawnGroup> groups;
 
+  private int healTreeCost = 20;
+
   void Awake()
   {
     treeSpawnGroups = new List<TreeSpawnGroup>(groups);
@@ -15,8 +17,9 @@ public class TreesManager : MonoBehaviour
   {
     TreeEntity tree = selectionPanelController.GetCurrentSelectedTree();
     if (tree.IsActive) return;
+    if (!LifeEnergyController.IsEnoughEnergy(tree.awakeAddEnergy)) return;
 
-    LifeEnergyController.IncreaseEnergy(tree.awakeAddEnergy);
+    LifeEnergyController.ReduceEnergy(tree.awakeAddEnergy);
     tree.SetTreeStatus(true);
     selectionPanelController.Hide();
   }
@@ -42,4 +45,18 @@ public class TreesManager : MonoBehaviour
     return closestTree;
   }
 
+  public void RealizedTreeHeal()
+  {
+    if (!LifeEnergyController.IsEnoughEnergy(healTreeCost)) return;
+    TreeEntity tree = selectionPanelController.GetCurrentSelectedTree();
+    TreeHealth treeHealth = tree.GetComponent<TreeHealth>();
+    if (treeHealth.CurrentHealth == treeHealth.MaxHealth) return;
+
+
+    LifeEnergyController.ReduceEnergy(healTreeCost);
+    int healPercentage = (int)(treeHealth.CurrentHealth * 0.4f);
+
+    treeHealth.Heal(healPercentage);
+
+  }
 }

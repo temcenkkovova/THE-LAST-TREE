@@ -32,6 +32,21 @@ public class Health : MonoBehaviour, IDamageable
     }
 
   }
+
+  public virtual void Heal(int healValue)
+  {
+
+
+    if (CurrentHealth + healValue > MaxHealth)
+    {
+      CurrentHealth = MaxHealth;
+    }
+    else
+    {
+      CurrentHealth += healValue;
+    }
+    OnHealthChanged?.Invoke(CurrentHealth);
+  }
   public virtual void Die()
   {
 

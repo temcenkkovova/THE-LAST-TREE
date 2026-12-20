@@ -10,14 +10,27 @@ public class TowerAttack : Attack
   public Transform projectileStartPoint;
   private int startProjectileNumbers = 10;
   private List<Projectile> createdProjectiles = new List<Projectile>();
+  private TowerAnimationsController towerAnimationsController;
   void Awake()
   {
     towerTargetSystem = GetComponent<TowerTargetSystem>();
+    towerAnimationsController = GetComponentInChildren<TowerAnimationsController>();
   }
 
   void Start()
   {
     CreateProjectiles();
+  }
+
+  void OnDisable()
+  {
+    if (towerAnimationsController != null)
+      towerAnimationsController.OnShootAnimationPosition -= Shoot;
+  }
+  void OnEnable()
+  {
+    if (towerAnimationsController != null)
+      towerAnimationsController.OnShootAnimationPosition += Shoot;
   }
 
   public override void Update()
@@ -50,16 +63,19 @@ public class TowerAttack : Attack
       Debug.Log("Wait before attacking");
       return;
     }
-
-
-    Shoot(towerTargetSystem.CurrentTarget.transform);
+    if (towerTargetSystem.CurrentTarget == null) return;
+    towerAnimationsController.PlayAttackAnimation();
+    // Shoot(towerTargetSystem.CurrentTarget.transform);
     ExecuteAttack();
   }
-  public void Shoot(Transform trTransform)
+  public void Shoot()
   {
+    if (towerTargetSystem.CurrentTarget == null) return;
+    Transform trTransform = towerTargetSystem.CurrentTarget.transform;
     foreach (Projectile pr in createdProjectiles)
     {
       if (pr.IsActive) continue;
+
       pr.ActivateProjectile(trTransform, projectileStartPoint.position, attackDamage);
       break;
 
