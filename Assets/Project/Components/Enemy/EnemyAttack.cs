@@ -4,14 +4,14 @@ public class EnemyAttack : Attack
 {
 
   private EnemyMovement enemyMovement;
-  private EnemyAnimations enemyAnimations;
+  private EnemyAnimationController enemyAnimations;
 
 
 
   void Awake()
   {
     enemyMovement = GetComponent<EnemyMovement>();
-    enemyAnimations = GetComponent<EnemyAnimations>();
+    enemyAnimations = GetComponentInChildren<EnemyAnimationController>();
   }
 
 

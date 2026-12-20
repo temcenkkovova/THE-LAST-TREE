@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,10 +13,14 @@ public class EnemyWaveController : MonoBehaviour
 
   public float spawnIntervalBetweenSingleEnemy = 2f;
   public float spawnIntervalBetweenGroup = 15f;
+  public float spawnGroupTimer = 0;
+  public event Action<float> OnSpawnGroupTimerChanged;
 
   public EnemySpawner enemySpawner;
   public TreeSpawnGroup treeSpawnGroup;
   private float initialSpawnDelay = 0.2f;
+  public int CurrentWaveCount { get; private set; } = 0;
+  public event Action<int> OnWaveCountChanged;
 
 
   private Coroutine spawnGroupCoroutine;
@@ -31,6 +36,14 @@ public class EnemyWaveController : MonoBehaviour
     StartSpawning();
   }
 
+  void Update()
+  {
+    if (spawnGroupTimer > 0)
+    {
+      spawnGroupTimer -= Time.deltaTime;
+      OnSpawnGroupTimerChanged?.Invoke(spawnGroupTimer);
+    }
+  }
 
   public void StartSpawning()
   {
@@ -52,15 +65,22 @@ public class EnemyWaveController : MonoBehaviour
     {
       yield return new WaitForSeconds(initialSpawnDelay);
       yield return SpawnCoroutine();
-      yield return new WaitForSeconds(spawnIntervalBetweenGroup);
+      yield return new WaitForSeconds(spawnGroupTimer);
     }
 
 
 
   }
-
+  public void ChangeWaveCount()
+  {
+    CurrentWaveCount++;
+    OnWaveCountChanged?.Invoke(CurrentWaveCount);
+    spawnGroupTimer = spawnIntervalBetweenGroup;
+    OnSpawnGroupTimerChanged?.Invoke(spawnGroupTimer);
+  }
   private IEnumerator SpawnCoroutine()
   {
+    ChangeWaveCount();
     List<TreeSpawnGroup> groups = new List<TreeSpawnGroup>(TreesManager.treeSpawnGroups);
     for (int i = 0; i < maxEnemyPerGroupSpawn; i++)
     {

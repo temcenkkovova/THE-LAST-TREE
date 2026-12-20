@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,6 +7,8 @@ public class TreesManager : MonoBehaviour
   static public List<TreeSpawnGroup> treeSpawnGroups;
   public SelectionPanelController selectionPanelController;
   public List<TreeSpawnGroup> groups;
+  public event Action OnTreeAwake;
+  public event Action OnDeadTree;
 
   private int healTreeCost = 20;
 
@@ -13,17 +16,38 @@ public class TreesManager : MonoBehaviour
   {
     treeSpawnGroups = new List<TreeSpawnGroup>(groups);
   }
+  void Start()
+  {
+    SetQuestEvents();
+  }
   public void AwakeTree()
   {
     TreeEntity tree = selectionPanelController.GetCurrentSelectedTree();
+    TreeHealth treeHealth = tree.GetComponent<TreeHealth>();
     if (tree.IsActive) return;
     if (!LifeEnergyController.IsEnoughEnergy(tree.awakeAddEnergy)) return;
 
     LifeEnergyController.ReduceEnergy(tree.awakeAddEnergy);
+    LifeEnergyController.AddEnergyIncome(tree.incomeEnergy);
     tree.SetTreeStatus(true);
-    selectionPanelController.Hide();
-  }
 
+    selectionPanelController.Hide();
+    OnTreeAwake?.Invoke();
+  }
+  public void SetQuestEvents()
+  {
+
+    foreach (TreeSpawnGroup group in treeSpawnGroups)
+    {
+      TreeHealth treeHealth = group.GetTree().GetComponent<TreeHealth>();
+      treeHealth.OnDormant += DormantTree;
+    }
+  }
+  public void DormantTree(TreeHealth treeHealth)
+  {
+    treeHealth.OnDormant -= DormantTree;
+    OnDeadTree?.Invoke();
+  }
   static public TreeEntity FindClosestActiveTree(Vector3 position)
   {
     float test = float.MaxValue;

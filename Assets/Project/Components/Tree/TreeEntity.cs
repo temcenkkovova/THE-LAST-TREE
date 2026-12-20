@@ -5,9 +5,10 @@ public class TreeEntity : MonoBehaviour, ISelectable
 {
     public int MaxTowerAmount { get; private set; }
     private TreeHealth treeHealth;
-    public int defaultHealth { get; private set; } = 50;
+    public int defaultHealth { get; private set; } = 100;
     public int Level { get; private set; }
     public float awakeAddEnergy = 75;
+    public float incomeEnergy = 5f;
 
 
     public bool IsActive;

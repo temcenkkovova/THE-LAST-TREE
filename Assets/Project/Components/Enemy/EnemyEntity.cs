@@ -10,7 +10,7 @@ public class EnemyEntity : MonoBehaviour
   private float defaultMoveSpeed = 2f;
   private float defaultAttackSpeed = 2f;
 
-  private float defaultAttackRadius = 2f;
+  private float defaultAttackRadius = 1f;
 
   private EnemyHealth enemyHealth;
   private EnemyMovement enemyMovement;

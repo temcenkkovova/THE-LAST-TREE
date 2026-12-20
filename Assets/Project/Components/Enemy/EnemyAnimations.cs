@@ -42,30 +42,30 @@ public class EnemyAnimations : MonoBehaviour
   private void HandleHitWindowOpened()
   {
 
-    OnHitWindowOpened?.Invoke();
+    // OnHitWindowOpened?.Invoke();
 
   }
   private void HandleFinishAttackAnimation()
   {
-    OnFinishAttackAnimation?.Invoke();
+    // OnFinishAttackAnimation?.Invoke();
 
   }
 
   private void HandleHitWindowClosed()
   {
-    OnHitWindowClosed?.Invoke();
+    // OnHitWindowClosed?.Invoke();
   }
   void OnEnable()
   {
-    if (enemyAttack == null) return;
-    enemyAttack.OnAttacking += PlayAttackAnimation;
+    // if (enemyAttack == null) return;
+    // enemyAttack.OnAttacking += PlayAttackAnimation;
   }
   void OnDisable()
   {
-    attackSequence?.Kill();
-    handWeaponTr.localEulerAngles = defaultRotation;
-    if (enemyAttack == null) return;
-    enemyAttack.OnAttacking -= PlayAttackAnimation;
+    // attackSequence?.Kill();
+    // handWeaponTr.localEulerAngles = defaultRotation;
+    // if (enemyAttack == null) return;
+    // enemyAttack.OnAttacking -= PlayAttackAnimation;
 
 
   }

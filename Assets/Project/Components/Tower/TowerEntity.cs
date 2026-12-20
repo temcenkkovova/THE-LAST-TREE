@@ -6,7 +6,7 @@ public class TowerEntity : MonoBehaviour, ISelectable
 
   public int AttackDamage { get; private set; } = 50;
   public float AttackSpeed { get; private set; } = 2;
-  public float AttackRadius { get; private set; } = 3.5f;
+  public float AttackRadius { get; private set; } = 5f;
   public int Level { get; private set; }
   public Transform towerAttackRadiusAreaVisual;
   private TowerTargetSystem towerTargetSystem;
