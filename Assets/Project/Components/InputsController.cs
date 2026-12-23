@@ -11,15 +11,19 @@ public class InputsController : MonoBehaviour
   static public event Action OnFocusButtonPressed;
   private InputSystem_Actions inputActions;
   public Vector2 mousePosition;
-  private float dragThreshold = 5f;
-
+  private float dragThreshold = 12f;
+  static public float CameraZoom { get; private set; }
   private bool isLeftMousePressed = false;
   private bool isDragging = false;
   private Vector2 startMousePosition;
 
+  static public event Action OnPausePressed;
+
   void Update()
   {
+    CameraZoom = 0f;
     if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+    CameraZoom = inputActions.UI.ScrollWheel.ReadValue<Vector2>().y;
     if (!isLeftMousePressed) return;
 
     mousePosition = inputActions.UI.Point.ReadValue<Vector2>();
@@ -49,7 +53,7 @@ public class InputsController : MonoBehaviour
     inputActions.UI.Click.performed += OnPress;
     inputActions.UI.Click.canceled += OnRelease;
     inputActions.Player.Focus.performed += OnFocus;
-
+    inputActions.Player.Pause.performed += OnPause;
     inputActions.Enable();
 
   }
@@ -58,8 +62,13 @@ public class InputsController : MonoBehaviour
     inputActions.UI.Click.performed -= OnPress;
     inputActions.UI.Click.canceled -= OnRelease;
     inputActions.Player.Focus.performed -= OnFocus;
+    inputActions.Player.Pause.performed -= OnPause;
     inputActions.Disable();
 
+  }
+  public void OnPause(InputAction.CallbackContext context)
+  {
+    OnPausePressed?.Invoke();
   }
   public void OnFocus(InputAction.CallbackContext context)
   {

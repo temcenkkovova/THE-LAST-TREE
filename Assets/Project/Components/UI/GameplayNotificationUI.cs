@@ -27,13 +27,13 @@ public class GameplayNotificationUI : MonoBehaviour
   void OnEnable()
   {
     if (gameplayNotification == null) return;
-    gameplayNotification.OnNotification += ShowNotification;
+    GameplayNotificationController.OnNotification += ShowNotification;
   }
 
   void OnDisable()
   {
     if (gameplayNotification == null) return;
-    gameplayNotification.OnNotification -= ShowNotification;
+    GameplayNotificationController.OnNotification -= ShowNotification;
     notificationSequence?.Kill();
   }
 

@@ -42,7 +42,7 @@ public class EnemyAnimationController : MonoBehaviour
   }
   public void HandleHitWindowOpened()
   {
-
+    AudioManager.Instance.PlayEnemyAttack(0.05f);
     OnHitWindowOpened?.Invoke();
 
   }

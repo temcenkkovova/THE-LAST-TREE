@@ -8,7 +8,7 @@ public class NotificationInfo
 }
 public class GameplayNotificationController : MonoBehaviour
 {
-  public event Action<NotificationInfo> OnNotification;
+  static public event Action<NotificationInfo> OnNotification;
   public TreesManager treesManager;
   public BuildController buildController;
   public EnemyWaveController enemyWaveController;
@@ -48,6 +48,14 @@ public class GameplayNotificationController : MonoBehaviour
     NotificationInfo info = new NotificationInfo
     {
       notification = $"Wave {wave} has begun!"
+    };
+    OnNotification?.Invoke(info);
+  }
+  static public void SetUpgradeNotification()
+  {
+    NotificationInfo info = new NotificationInfo
+    {
+      notification = $"Tower upgrades successfully!"
     };
     OnNotification?.Invoke(info);
   }

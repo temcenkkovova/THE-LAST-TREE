@@ -1,4 +1,4 @@
-using UnityEditor.PackageManager;
+
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -9,12 +9,20 @@ public class BuildSpotSelector : MonoBehaviour
   private Camera gameplayCamera;
   public BuildController buildController;
   public SelectionPanelController selectionPanelController;
-
+  public TowerEntity towerEntity { get; private set; }
 
 
   // validates click 
 
+  public void HandleUpgradeTower()
+  {
 
+    if (!LifeEnergyController.IsEnoughEnergy(towerEntity.costUpdate)) return;
+    LifeEnergyController.ReduceEnergy(towerEntity.costUpdate);
+    towerEntity.UpgradeTower();
+    selectionPanelController.Hide();
+
+  }
   void OnEnable()
   {
     gameplayCamera = Camera.main;
@@ -25,6 +33,8 @@ public class BuildSpotSelector : MonoBehaviour
   {
 
     if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+    selectionPanelController.Hide();
+    towerEntity = null;
     CameraTargetFocusManager.ResetFocusTarget();
     Ray ray = gameplayCamera.ScreenPointToRay(mousePos);
     int clickMask = buildSpotLayer.value | selectableLayer.value;
@@ -47,6 +57,11 @@ public class BuildSpotSelector : MonoBehaviour
     if (selectable != null)
       selectionPanelController.Show(selectable);
 
+    if (selectable as TowerEntity)
+    {
+      towerEntity = hit.collider.GetComponent<TowerEntity>();
+
+    }
     if (selectable as TreeEntity)
     {
       TreeEntity tree = hit.collider.GetComponent<TreeEntity>();

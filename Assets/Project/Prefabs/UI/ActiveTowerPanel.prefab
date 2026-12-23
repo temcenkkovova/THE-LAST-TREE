@@ -884,9 +884,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: SelectionPanelControllerUI, Assembly-CSharp
-        m_MethodName: HandleAwakenBtnClick
+      - m_Target: {fileID: 4740276271897524388}
+        m_TargetAssemblyTypeName: ActiveTowerUIPanel, Assembly-CSharp
+        m_MethodName: HandleUpgradeClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1016,6 +1016,7 @@ MonoBehaviour:
   levelField: {fileID: 9041198994568191149}
   intervalField: {fileID: 7611122106143737698}
   rangeField: {fileID: 4617737844444195818}
+  upgradeCost: {fileID: 9205933071001550219}
 --- !u!1 &4431959934283489812
 GameObject:
   m_ObjectHideFlags: 0

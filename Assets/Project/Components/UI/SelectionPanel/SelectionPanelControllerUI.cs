@@ -19,6 +19,7 @@ public class SelectionPanelControllerUI : MonoBehaviour
   public void ShowUIPanel(ShowedDataInfo dataInfo)
   {
     panelInfo.Init(dataInfo);
+    AudioManager.Instance.PlayOpenPanel(0.5f);
 
   }
   public void HideUIPanel()

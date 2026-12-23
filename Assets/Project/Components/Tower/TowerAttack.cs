@@ -75,7 +75,7 @@ public class TowerAttack : Attack
     foreach (Projectile pr in createdProjectiles)
     {
       if (pr.IsActive) continue;
-
+      AudioManager.Instance.PlayTowerShoot(0.05f);
       pr.ActivateProjectile(trTransform, projectileStartPoint.position, attackDamage);
       break;
 

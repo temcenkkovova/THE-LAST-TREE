@@ -11,10 +11,12 @@ public class ShowedDataInfo
   public float currentEnergy;
   public ParentInfoType parentInfoType;
   public float damage;
+  public float upgradeCost;
+  public float rangeAttack;
+  public float intervalAttack;
 
 
-
-  public ShowedDataInfo(string title = null, int level = 0, bool isActive = false, float awakenCost = 0, float currentEnergy = 0, ParentInfoType parentInfoType = ParentInfoType.Tower, float damage = 0)
+  public ShowedDataInfo(string title = null, int level = 0, bool isActive = false, float awakenCost = 0, float currentEnergy = 0, ParentInfoType parentInfoType = ParentInfoType.Tower, float damage = 0, float upgradeCost = 0, float rangeAttack = 0, float intervalAttack = 0)
   {
     this.title = title;
     this.level = level;
@@ -23,6 +25,9 @@ public class ShowedDataInfo
     this.currentEnergy = currentEnergy;
     this.parentInfoType = parentInfoType;
     this.damage = damage;
+    this.upgradeCost = upgradeCost;
+    this.rangeAttack = rangeAttack;
+    this.intervalAttack = intervalAttack;
 
 
   }
@@ -53,7 +58,7 @@ public class SelectionPanelController : MonoBehaviour
       case TowerEntity:
         TowerEntity tower = selectable as TowerEntity;
 
-        data = new ShowedDataInfo(tower.name, tower.Level, true, 0, 0, ParentInfoType.Tower, tower.AttackDamage);
+        data = new ShowedDataInfo("Guardian", tower.Level, true, 0, 0, ParentInfoType.Tower, tower.AttackDamage, tower.costUpdate, tower.AttackRadius, tower.AttackSpeed);
         OnShowPanel?.Invoke(data);
         break;
       default: break;

@@ -104,7 +104,7 @@ public class EnemyWaveController : MonoBehaviour
         yield return new WaitForSeconds(spawnIntervalBetweenSingleEnemy);
     }
     maxEnemyPerGroupSpawn++;
-    Debug.Log(maxEnemyPerGroupSpawn);
+
   }
 
 }

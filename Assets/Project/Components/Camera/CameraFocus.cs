@@ -8,6 +8,7 @@ public class CameraFocus : MonoBehaviour
 
   public CinemachineCamera cinemachine;
   public CameraTargetFocusManager cameraTargetFocusManager;
+  public CameraController cameraController;
   public Transform cameraRig;
 
   void OnEnable()
@@ -23,19 +24,20 @@ public class CameraFocus : MonoBehaviour
   public void FocusOnObject()
   {
     if (CameraTargetFocusManager.treeEntityFocused == null) return;
-    Transform targetTr = CameraTargetFocusManager.treeEntityFocused.transform;
+    Transform targetTr =
+        CameraTargetFocusManager.treeEntityFocused.transform;
 
-    Vector3 forward = cameraRig.forward;
+    Vector3 targetPosition = new Vector3(
+        targetTr.position.x,
+        cameraRig.position.y,
+        targetTr.position.z
+    );
 
-    float height = cameraRig.position.y - targetTr.position.y;
-    float distance = height / -forward.y;
-
-    Vector3 targetPosition = targetTr.position - forward * distance;
     cameraRig.DOKill();
 
-
-    cameraRig.transform.DOMove(targetPosition, 0.4f).SetEase(Ease.OutCubic);
-
+    cameraRig.DOMove(targetPosition, 0.4f)
+        .SetEase(Ease.OutCubic);
+    cameraController.ResetCameraSize();
   }
 
 }

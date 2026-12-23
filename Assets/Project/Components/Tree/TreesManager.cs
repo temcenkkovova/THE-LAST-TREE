@@ -32,6 +32,7 @@ public class TreesManager : MonoBehaviour
     tree.SetTreeStatus(true);
 
     selectionPanelController.Hide();
+    AudioManager.Instance.PlayAwaken(0.2f);
     OnTreeAwake?.Invoke();
   }
   public void SetQuestEvents()
@@ -81,6 +82,7 @@ public class TreesManager : MonoBehaviour
     int healPercentage = (int)(treeHealth.MaxHealth * 0.3f);
 
     treeHealth.Heal(healPercentage);
+    AudioManager.Instance.PlayHeal(0.5f);
 
   }
 }

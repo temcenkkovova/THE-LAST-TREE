@@ -9,9 +9,10 @@ public class PanelInfoUI : MonoBehaviour
   public ActiveTowerUIPanel activeTowerUIPanelPrefab;
   public BuildTowerUIPanel buildTowerUIPanelPrefab;
   public TreesManager treesManager;
+  public BuildSpotSelector buildSpotSelector;
   private AwakeTreeUIPanel currentAwakeTreePanel;
   private ActiveTreeUIPanel activeTreeUI;
-
+  private ActiveTowerUIPanel activeTowerUIPanel;
 
 
   // На будущее сделать две отдельные панели одну для активного дерева другую для неактивного
@@ -41,7 +42,8 @@ public class PanelInfoUI : MonoBehaviour
         {
           ActiveTowerUIPanel activeTowerUI = Instantiate(activeTowerUIPanelPrefab, transform);
           activeTowerUI.Init(dataInfo);
-
+          activeTowerUIPanel = activeTowerUI;
+          activeTowerUIPanel.OnUpgradePressed += HandleUpgradeBtn;
         }
         else
         {
@@ -77,6 +79,11 @@ public class PanelInfoUI : MonoBehaviour
 
     if (activeTreeUI != null)
       activeTreeUI.OnHealBtnClicked -= HandleClickHealBtn;
+
+    if (activeTowerUIPanel != null)
+    {
+      activeTowerUIPanel.OnUpgradePressed -= HandleClickHealBtn;
+    }
   }
   public void HandleClickAwakeBtn()
   {
@@ -85,6 +92,11 @@ public class PanelInfoUI : MonoBehaviour
   public void HandleClickHealBtn()
   {
     treesManager.RealizedTreeHeal();
+  }
+  public void HandleUpgradeBtn()
+  {
+    buildSpotSelector.HandleUpgradeTower();
+    Debug.Log("s");
   }
   public void Hide()
   {

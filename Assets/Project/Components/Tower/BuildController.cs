@@ -14,6 +14,7 @@ public class BuildController : MonoBehaviour
     {
       LifeEnergyController.ReduceEnergy(towerCost);
       TowerEntity tower = Instantiate(towerPrefab, spot.GetBuildPosition(), Quaternion.identity); // for future I can save spot in towerComponent if i want to sell tower
+      AudioManager.Instance.PlayBuild(0.2f);
       OnBuildTower?.Invoke();
       spot.HideSpot();
 
