@@ -11,12 +11,24 @@ public class TowerAttack : Attack
   private int startProjectileNumbers = 10;
   private List<Projectile> createdProjectiles = new List<Projectile>();
   private TowerAnimationsController towerAnimationsController;
+  private Tower towerData;
   void Awake()
   {
     towerTargetSystem = GetComponent<TowerTargetSystem>();
     towerAnimationsController = GetComponentInChildren<TowerAnimationsController>();
   }
+  public void InitAttackData(Tower towerData)
+  {
+    this.towerData = towerData;
+    this.towerData.OnDataChanged += ChangeAttackData;
+    Init(towerData.AttackInterval, towerData.AttackDamage, towerData.AttackRadius);
+  }
 
+
+  public void ChangeAttackData()
+  {
+    Init(towerData.AttackInterval, towerData.AttackDamage, towerData.AttackRadius);
+  }
   void Start()
   {
     CreateProjectiles();
@@ -26,6 +38,8 @@ public class TowerAttack : Attack
   {
     if (towerAnimationsController != null)
       towerAnimationsController.OnShootAnimationPosition -= Shoot;
+    if (towerData != null)
+      towerData.OnDataChanged -= ChangeAttackData;
   }
   void OnEnable()
   {

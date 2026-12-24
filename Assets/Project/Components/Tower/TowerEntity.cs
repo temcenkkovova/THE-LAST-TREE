@@ -4,16 +4,12 @@ using UnityEngine;
 
 public class TowerEntity : MonoBehaviour, ISelectable
 {
-
-  public int AttackDamage { get; private set; } = 45;
-  public float AttackSpeed { get; private set; } = 1.8f;
-  public float AttackRadius { get; private set; } = 5.5f;
   public int Level { get; private set; } = 1;
-  public float costUpdate { get; private set; } = 50f;
   public event Action OnUpgrade;
   public Transform towerAttackRadiusAreaVisual;
   private TowerTargetSystem towerTargetSystem;
-
+  public Tower TowerData { get; private set; }
+  private TowerConfig towerConfig;
 
   private TowerAttack towerAttack;
 
@@ -22,40 +18,37 @@ public class TowerEntity : MonoBehaviour, ISelectable
     towerAttack = GetComponent<TowerAttack>();
     towerTargetSystem = GetComponent<TowerTargetSystem>();
   }
-
+  public void Init(TowerConfig towerConfig)
+  {
+    TowerData = new Tower(towerConfig);
+    this.towerConfig = towerConfig;
+  }
   void Start()
   {
     if (towerAttack != null)
-      towerAttack.Init(AttackSpeed, AttackDamage, AttackRadius);
+      towerAttack.InitAttackData(TowerData);
 
     if (towerTargetSystem != null)
     {
-      towerTargetSystem.Init(AttackRadius);
+      towerTargetSystem.Init(TowerData);
 
     }
 
 
-    float diameter = AttackRadius * 2f;
+    float diameter = TowerData.AttackRadius * 2f;
     towerAttackRadiusAreaVisual.localScale = new Vector3(diameter, diameter, 1f);
 
   }
 
   public void UpgradeTower()
   {
-    if (Level >= 3) return;
+    if (Level >= TowerData.MaxLevel) return;
     AudioManager.Instance.PlayUpgrade(0.2f);
     GameplayNotificationController.SetUpgradeNotification();
-    AttackDamage = AttackDamage + (int)(AttackDamage * 0.3f);
-    AttackSpeed -= 0.2f;
-    AttackRadius += 1f;
-    costUpdate += 25f;
+    TowerData.Upgrade();
     Level++;
-    towerTargetSystem.Init(AttackRadius);
-    towerAttack.Init(AttackSpeed, AttackDamage, AttackRadius);
-    float diameter = AttackRadius * 2f;
+    float diameter = TowerData.AttackRadius * 2f;
     towerAttackRadiusAreaVisual.localScale = new Vector3(diameter, diameter, 1f);
-    OnUpgrade?.Invoke();
-
   }
 
 }

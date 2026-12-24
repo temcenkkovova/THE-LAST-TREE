@@ -7724,8 +7724,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8b0171998c9eab40a32d1f4ef355443, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildController
-  towerPrefab: {fileID: 130693775901658737, guid: 6b8b825e1afd8414eaa3660e39505305, type: 3}
-  towerCost: 15
+  towerConfig: {fileID: 11400000, guid: 5aefcc6cb047ef14fa240a4965069822, type: 2}
 --- !u!4 &1765114546
 Transform:
   m_ObjectHideFlags: 0

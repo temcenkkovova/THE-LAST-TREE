@@ -17,8 +17,8 @@ public class BuildSpotSelector : MonoBehaviour
   public void HandleUpgradeTower()
   {
 
-    if (!LifeEnergyController.IsEnoughEnergy(towerEntity.costUpdate)) return;
-    LifeEnergyController.ReduceEnergy(towerEntity.costUpdate);
+    if (!LifeEnergyController.IsEnoughEnergy(towerEntity.TowerData.UpdateCost)) return;
+    LifeEnergyController.ReduceEnergy(towerEntity.TowerData.UpdateCost);
     towerEntity.UpgradeTower();
     selectionPanelController.Hide();
 

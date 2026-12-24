@@ -58,7 +58,7 @@ public class SelectionPanelController : MonoBehaviour
       case TowerEntity:
         TowerEntity tower = selectable as TowerEntity;
 
-        data = new ShowedDataInfo("Guardian", tower.Level, true, 0, 0, ParentInfoType.Tower, tower.AttackDamage, tower.costUpdate, tower.AttackRadius, tower.AttackSpeed);
+        data = new ShowedDataInfo("Guardian", tower.Level, true, 0, 0, ParentInfoType.Tower, tower.TowerData.AttackDamage, tower.TowerData.UpdateCost, tower.TowerData.AttackRadius, tower.TowerData.AttackInterval);
         OnShowPanel?.Invoke(data);
         break;
       default: break;

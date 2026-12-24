@@ -10,6 +10,7 @@ public class TowerTargetSystem : MonoBehaviour
   private float checkTimer;
   public float checkInterval = 0.2f;
   public event Action<EnemyEntity> OnTargetChanged;
+  private Tower towerData;
 
   private void OnDrawGizmosSelected()
   {
@@ -21,9 +22,10 @@ public class TowerTargetSystem : MonoBehaviour
     );
   }
 
-  public void Init(float radius)
+  public void Init(Tower towerData)
   {
-    float totalRadius = radius + 1f;
+    this.towerData = towerData;
+    float totalRadius = this.towerData.AttackRadius + 1f;
     towerAttackRadius = totalRadius;
   }
   void Update()
