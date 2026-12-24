@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BasicTower
   m_EditorClassIdentifier: Assembly-CSharp::TowerConfig
   Damage: 45
-  Speed: 1.8
+  Speed: 3
   Radius: 5.5
   Cost: 50
   UpdateCost: 50

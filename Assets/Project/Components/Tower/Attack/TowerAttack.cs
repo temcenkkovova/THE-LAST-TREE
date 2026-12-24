@@ -3,50 +3,30 @@ using UnityEngine;
 
 public class TowerAttack : Attack
 {
-
   private TowerTargetSystem towerTargetSystem;
-
-  public Projectile projectilePrefab;
   public Transform projectileStartPoint;
-  private int startProjectileNumbers = 10;
-  private List<Projectile> createdProjectiles = new List<Projectile>();
   private TowerAnimationsController towerAnimationsController;
   private Tower towerData;
+  private IAttackStrategy attackStrategy;
   void Awake()
   {
     towerTargetSystem = GetComponent<TowerTargetSystem>();
     towerAnimationsController = GetComponentInChildren<TowerAnimationsController>();
+    attackStrategy = GetComponent<IAttackStrategy>();
   }
   public void InitAttackData(Tower towerData)
   {
+    if (this.towerData != null)
+      this.towerData.OnDataChanged -= ChangeAttackData;
+
     this.towerData = towerData;
     this.towerData.OnDataChanged += ChangeAttackData;
     Init(towerData.AttackInterval, towerData.AttackDamage, towerData.AttackRadius);
   }
-
-
   public void ChangeAttackData()
   {
     Init(towerData.AttackInterval, towerData.AttackDamage, towerData.AttackRadius);
   }
-  void Start()
-  {
-    CreateProjectiles();
-  }
-
-  void OnDisable()
-  {
-    if (towerAnimationsController != null)
-      towerAnimationsController.OnShootAnimationPosition -= Shoot;
-    if (towerData != null)
-      towerData.OnDataChanged -= ChangeAttackData;
-  }
-  void OnEnable()
-  {
-    if (towerAnimationsController != null)
-      towerAnimationsController.OnShootAnimationPosition += Shoot;
-  }
-
   public override void Update()
   {
     base.Update();
@@ -57,12 +37,9 @@ public class TowerAttack : Attack
     }
     TryAttack();
   }
-
-
   public override void ExecuteAttack()
   {
     base.ExecuteAttack();
-
   }
 
   public void TryAttack()
@@ -79,34 +56,26 @@ public class TowerAttack : Attack
     }
     if (towerTargetSystem.CurrentTarget == null) return;
     towerAnimationsController.PlayAttackAnimation();
-    // Shoot(towerTargetSystem.CurrentTarget.transform);
     ExecuteAttack();
   }
-  public void Shoot()
+  public void RealizeAttack()
   {
-    if (towerTargetSystem.CurrentTarget == null) return;
+    if (towerTargetSystem.CurrentTarget == null || attackStrategy == null) return;
     Transform trTransform = towerTargetSystem.CurrentTarget.transform;
-    foreach (Projectile pr in createdProjectiles)
-    {
-      if (pr.IsActive) continue;
-      AudioManager.Instance.PlayTowerShoot(0.05f);
-      pr.ActivateProjectile(trTransform, projectileStartPoint.position, attackDamage);
-      break;
-
-
-    }
+    attackStrategy.StartStrategy(towerData.AttackDamage, towerData.AttackRadius, trTransform, projectileStartPoint);
   }
 
-  public void CreateProjectiles()
+  void OnDisable()
   {
-    for (int i = 0; i < startProjectileNumbers; i++)
-    {
-      Projectile projectile = Instantiate(projectilePrefab, projectileStartPoint);
-      projectile.DeactivateProjectile();
-      createdProjectiles.Add(projectile);
-    }
+    if (towerAnimationsController != null)
+      towerAnimationsController.OnShootAnimationPosition -= RealizeAttack;
+    if (towerData != null)
+      towerData.OnDataChanged -= ChangeAttackData;
   }
-
-
+  void OnEnable()
+  {
+    if (towerAnimationsController != null)
+      towerAnimationsController.OnShootAnimationPosition += RealizeAttack;
+  }
 
 }

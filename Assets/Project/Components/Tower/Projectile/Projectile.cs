@@ -1,18 +1,28 @@
 using UnityEngine;
 
+public enum ProjectileState { Inactive, Flying, Impact };
 public class Projectile : MonoBehaviour
 {
 
   public bool IsActive { get; private set; } = false;
   private Transform targetTr;
-  private Vector3 defaultPosition;
   private float speed = 10f;
   private int projectileDamage;
+  private ProjectileState currentState;
+
+  private IProjectileStrategy projectileStrategy;
 
 
+  void OnEnable()
+  {
+
+    projectileStrategy = GetComponent<IProjectileStrategy>();
+    if (projectileStrategy != null)
+      projectileStrategy.OnFinish += DeactivateProjectile;
+  }
   void Update()
   {
-    if (!IsActive)
+    if (!IsActive || currentState == ProjectileState.Impact)
       return;
 
 
@@ -27,29 +37,24 @@ public class Projectile : MonoBehaviour
     Vector3 targetPos = new Vector3(targetTr.position.x, 0f, targetTr.position.z);
     transform.position = Vector3.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
 
-    if (transform.position == targetTr.position)
+    if (transform.position == targetPos && currentState != ProjectileState.Impact)
     {
-      Debug.Log("Hit");
-      if (targetTr.TryGetComponent(out IDamageable damageable))
-      {
-        damageable.TakeDamage(projectileDamage);
-      }
-      DeactivateProjectile();
+      currentState = ProjectileState.Impact;
+      projectileStrategy.HitStrategy(targetTr, projectileDamage);
     }
 
   }
-
-
   void OnDisable()
   {
-
+    if (projectileStrategy != null) projectileStrategy.OnFinish -= DeactivateProjectile;
     IsActive = false;
     targetTr = null;
   }
 
-  public void ActivateProjectile(Transform targetTr, Vector3 startPosition, int damage)
+  public void ActivateProjectile(Transform targetTr, Vector3 startPosition, int damage, float radius)
   {
     projectileDamage = damage;
+    currentState = ProjectileState.Flying;
     this.targetTr = targetTr;
     transform.position = startPosition;
     IsActive = true;
@@ -61,11 +66,7 @@ public class Projectile : MonoBehaviour
   {
     IsActive = false;
     targetTr = null;
+    currentState = ProjectileState.Inactive;
     gameObject.SetActive(false);
-
-
   }
-
-
-
 }
