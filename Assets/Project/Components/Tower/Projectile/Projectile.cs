@@ -17,6 +17,7 @@ public class Projectile : MonoBehaviour
   {
 
     projectileStrategy = GetComponent<IProjectileStrategy>();
+
     if (projectileStrategy != null)
       projectileStrategy.OnFinish += DeactivateProjectile;
   }

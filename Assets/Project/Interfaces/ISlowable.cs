@@ -1,5 +1,6 @@
 public interface ISlowable
 {
-  void SetSlow(float slowPercentage);
-  void RemoveSlow();
+  void ApplySlow(float slowPercentage);
+  void ApplySlow(float slowPercentage, int slowTime);
+  void RemoveSlow(SlowSource slowSource);
 }

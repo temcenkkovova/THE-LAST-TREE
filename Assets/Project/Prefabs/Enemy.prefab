@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 30443468614921407}
   - component: {fileID: 5439903622218279034}
   - component: {fileID: 7604633695993316461}
+  - component: {fileID: 8402289913800150993}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -127,6 +128,21 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &8402289913800150993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1302009099675918372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d165d230fe0900d4283c9a4208b120b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySlowController
+  towerSlow: 0
+  zoneSlow: 0
+  trapSlow: 0
 --- !u!1 &2030850277242296176
 GameObject:
   m_ObjectHideFlags: 0

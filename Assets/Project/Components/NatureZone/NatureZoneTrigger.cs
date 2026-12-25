@@ -20,7 +20,7 @@ public class NatureZoneTrigger : MonoBehaviour
     {
 
 
-      slow.SetSlow(natureZoneController.slowMovementPercentage);
+      slow.ApplySlow(natureZoneController.slowMovementPercentage);
     }
   }
   void OnTriggerExit(Collider other)
@@ -31,7 +31,7 @@ public class NatureZoneTrigger : MonoBehaviour
     {
 
 
-      slow.RemoveSlow();
+      slow.RemoveSlow(SlowSource.Zone);
     }
   }
 }

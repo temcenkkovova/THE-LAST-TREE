@@ -15,6 +15,7 @@ public class RockProjectile : MonoBehaviour, IProjectileStrategy
     if (targetTr.TryGetComponent(out IDamageable damageable))
     {
       damageable.TakeDamage(projectileDamage);
+      OnFinish?.Invoke();
     }
   }
 

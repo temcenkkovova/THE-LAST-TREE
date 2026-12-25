@@ -7724,7 +7724,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8b0171998c9eab40a32d1f4ef355443, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildController
-  towerConfig: {fileID: 11400000, guid: 5aefcc6cb047ef14fa240a4965069822, type: 2}
+  towerConfig: {fileID: 11400000, guid: 08d4702768d56c84dbb5e161e4760a67, type: 2}
 --- !u!4 &1765114546
 Transform:
   m_ObjectHideFlags: 0
@@ -9006,6 +9006,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1604116407962916548, guid: aac00f120536c32438b34496ad80b175, type: 3}
   m_PrefabInstance: {fileID: 904398265}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6895329981650622200
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3263178625058408610, guid: 913766ccd2f7d09498600bacfe91820e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -10.45372
+      objectReference: {fileID: 0}
+    - target: {fileID: 3263178625058408610, guid: 913766ccd2f7d09498600bacfe91820e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.43273
+      objectReference: {fileID: 0}
+    - target: {fileID: 3263178625058408610, guid: 913766ccd2f7d09498600bacfe91820e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 8.27754
+      objectReference: {fileID: 0}
+    - target: {fileID: 3263178625058408610, guid: 913766ccd2f7d09498600bacfe91820e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3263178625058408610, guid: 913766ccd2f7d09498600bacfe91820e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3263178625058408610, guid: 913766ccd2f7d09498600bacfe91820e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3263178625058408610, guid: 913766ccd2f7d09498600bacfe91820e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3263178625058408610, guid: 913766ccd2f7d09498600bacfe91820e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3263178625058408610, guid: 913766ccd2f7d09498600bacfe91820e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3263178625058408610, guid: 913766ccd2f7d09498600bacfe91820e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6551417879713915320, guid: 913766ccd2f7d09498600bacfe91820e, type: 3}
+      propertyPath: m_Name
+      value: IceGolem
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 913766ccd2f7d09498600bacfe91820e, type: 3}
 --- !u!1 &7700000000000000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -14855,3 +14912,4 @@ SceneRoots:
   - {fileID: 1924312483}
   - {fileID: 815385887}
   - {fileID: 937129394}
+  - {fileID: 6895329981650622200}

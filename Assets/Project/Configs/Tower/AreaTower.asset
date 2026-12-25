@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1076150a3fca75d4ab715faab704a9f2, type: 3}
+  m_Name: AreaTower
+  m_EditorClassIdentifier: Assembly-CSharp::TowerConfig
+  Damage: 60
+  Speed: 2
+  Radius: 5.5
+  Cost: 50
+  UpdateCost: 50
+  MaxLevel: 3
+  towerPrefab: {fileID: 130693775901658737, guid: 70c5bfe6cc90b8d48a7fa06c16860106, type: 3}

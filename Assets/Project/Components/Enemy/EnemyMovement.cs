@@ -1,23 +1,25 @@
 
 
 using System;
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class EnemyMovement : MonoBehaviour, ISlowable
+public class EnemyMovement : MonoBehaviour
 {
   private EnemyTarget enemyTarget;
   private bool isMoving = false;
   public event Action<bool> OnMovementStateChanged;
   public float MoveSpeed { get; private set; } = 0;
-  private float SlowMoveSpeed = 0;
   public float Radius { get; private set; } = 0;
-  private bool HasSlow = false;
+
+  private EnemySlowController slowController;
 
   public bool IsInAttackRadius = false;
   void Start()
   {
     enemyTarget = GetComponent<EnemyTarget>();
+    slowController = GetComponent<EnemySlowController>();
   }
 
   public void Init(float moveSpeed, float radius)
@@ -30,23 +32,8 @@ public class EnemyMovement : MonoBehaviour, ISlowable
     if (enemyTarget == null) return;
     MoveToTarget();
   }
-  public void SetSlow(float slowPercentage)
-  {
-    if (HasSlow) return;
 
 
-    SlowMoveSpeed = MoveSpeed * slowPercentage;
-
-    HasSlow = true;
-  }
-
-  public void RemoveSlow()
-  {
-
-    SlowMoveSpeed = 0;
-    HasSlow = false;
-
-  }
   public void MoveToTarget()
   {
 
@@ -74,7 +61,8 @@ public class EnemyMovement : MonoBehaviour, ISlowable
       SetMovementState(false);
       return;
     }
-    float currentSpeed = HasSlow ? SlowMoveSpeed : MoveSpeed;
+    Debug.Log(slowController.StrongestSlowPercentage);
+    float currentSpeed = MoveSpeed * (1f - slowController.StrongestSlowPercentage);
     transform.position = Vector3.MoveTowards(transform.position, target, currentSpeed * Time.deltaTime);
     IsInAttackRadius = false;
     transform.rotation = Quaternion.LookRotation(delta);
